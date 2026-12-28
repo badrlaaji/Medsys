@@ -4,7 +4,19 @@ Application web de gestion hospitalière : le patient prend rendez-vous en ligne
 
 [![Démo de MedSys](docs/demo/medsys-demo.gif)](docs/demo/medsys-demo.mp4)
 
-**[Voir la démo en vidéo (2 min 10)](docs/demo/medsys-demo.mp4)** · l'aperçu ci-dessus est accéléré quatre fois. Les patients montrés sont inventés.
+**[Voir la démo complète en vidéo (5 min)](docs/demo/medsys-demo.mp4)** · l'aperçu ci-dessus en montre des extraits. Les patients sont inventés.
+
+## Comprendre la démo
+
+La vidéo suit Karim, un patient inventé dont le cœur s'emballe à l'effort, et montre qui intervient à chaque étape :
+
+1. **Le patient** se connecte, choisit un cardiologue et réserve une heure libre, sans téléphoner à l'hôpital.
+2. **La secrétaire** réserve pour ceux qui appellent. Tout arrive dans le même agenda, donc deux patients ne peuvent pas avoir la même heure.
+3. **Le médecin** voit Karim dans sa liste, écrit la consultation, qui rejoint son dossier, puis confie un examen à l'infirmier.
+4. **L'infirmier** reçoit la tâche, la démarre et la valide. Le médecin voit où elle en est.
+5. **Le brancardier** conduit un patient d'un service à l'autre.
+6. **La cheffe de service** compose le planning de la semaine de son équipe.
+7. **La directrice** suit les chiffres de l'hôpital et génère un rapport PDF.
 
 ## Ce que fait chaque rôle
 

@@ -52,14 +52,14 @@ export default function PersonnelDashboard() {
     poids: '', taille: '', tensionSystolique: '', tensionDiastolique: '', temperature: ''
   })
 
-  // FEAT 6 — Planning hebdomadaire
+  // FEAT 6 — Planning hebdomadaire
   const [planning, setPlanning] = useState([])
-  // FEAT 3 — Créneaux bloqués
+  // FEAT 3 — Créneaux bloqués
   const [blockedSlots, setBlockedSlots] = useState([])
   const [showBlockForm, setShowBlockForm] = useState(false)
   const [blockForm, setBlockForm] = useState({ date: '', heureDebut: '08:00', heureFin: '12:00', raison: '' })
 
-  // FEAT 7 — Tâches
+  // FEAT 7 — Tâches
   const [taches, setTaches] = useState([])
 
   const isMedecin = user?.role === 'MEDECIN'
@@ -113,7 +113,7 @@ export default function PersonnelDashboard() {
     }
   }, [tab])
 
-  // FEAT 3 + 6 — Charger planning et créneaux bloqués
+  // FEAT 3 + 6 — Charger planning et créneaux bloqués
   useEffect(() => {
     if (tab === 'planning' && isMedecin) {
       (async () => {
@@ -127,7 +127,7 @@ export default function PersonnelDashboard() {
     }
   }, [tab])
 
-  // FEAT 7 — Charger tâches
+  // FEAT 7 — Charger tâches
   useEffect(() => {
     if (tab === 'taches') {
       (async () => {
@@ -318,7 +318,7 @@ export default function PersonnelDashboard() {
       {/* ═══ Tableau de bord ═══ */}
       {tab === 'dashboard' && (
         <>
-          {/* FEAT 7 — Bandeau tâches urgentes pour personnel */}
+          {/* FEAT 7 — Bandeau tâches urgentes pour personnel */}
           {isPersonnel && taches.length > 0 && (
             <div className="card p-4 mb-4 bg-red-50 border-red-200">
               <div className="flex items-center gap-2 mb-2">
@@ -353,7 +353,7 @@ export default function PersonnelDashboard() {
                   </div>
                   <div className="flex-1">
                     <div className="font-semibold text-slate-900 text-sm">{p.prenom} {p.nom}</div>
-                    <div className="text-xs text-slate-500">{p.email || p.telephone || '—'}</div>
+                    <div className="text-xs text-slate-500">{p.email || p.telephone || '—'}</div>
                   </div>
                 </div>
               ))}
@@ -453,7 +453,7 @@ export default function PersonnelDashboard() {
                 <input className="input" value={form.adresse} onChange={(e) => setForm({ ...form, adresse: e.target.value })} /></div>
               <div><label className="label">Groupe sanguin</label>
                 <select className="input" value={form.groupeSanguin} onChange={(e) => setForm({ ...form, groupeSanguin: e.target.value })}>
-                  <option value="">—</option>
+                  <option value="">—</option>
                   <option value="A_POSITIF">A+</option><option value="A_NEGATIF">A-</option>
                   <option value="B_POSITIF">B+</option><option value="B_NEGATIF">B-</option>
                   <option value="AB_POSITIF">AB+</option><option value="AB_NEGATIF">AB-</option>
@@ -506,13 +506,13 @@ export default function PersonnelDashboard() {
                           </div>
                           <div>
                             <div className="font-semibold text-slate-900 text-sm">{p.prenom} {p.nom}</div>
-                            <div className="text-xs text-slate-500">CIN: {p.cin || '—'}</div>
+                            <div className="text-xs text-slate-500">CIN: {p.cin || '—'}</div>
                           </div>
                         </div>
                       </td>
                       <td className="px-6 py-4 text-sm text-slate-600">{formatDate(p.dateNaissance)}</td>
-                      <td className="px-6 py-4 text-sm text-slate-600">{p.telephone || '—'}</td>
-                      <td className="px-6 py-4 text-sm text-slate-600">{p.email || '—'}</td>
+                      <td className="px-6 py-4 text-sm text-slate-600">{p.telephone || '—'}</td>
+                      <td className="px-6 py-4 text-sm text-slate-600">{p.email || '—'}</td>
                       <td className="px-6 py-4 text-right">
                         <button onClick={() => handleViewPatient(p)} className="btn-ghost btn-sm" title="Voir le dossier">
                           <Eye className="w-4 h-4" />
@@ -550,7 +550,7 @@ export default function PersonnelDashboard() {
                   <label className="label">Patient *</label>
                   <select className="input" value={consultForm.patientId}
                     onChange={(e) => setConsultForm({ ...consultForm, patientId: e.target.value })} required>
-                    <option value="">— Sélectionner un patient —</option>
+                    <option value="">— Sélectionner un patient —</option>
                     {patients.map(p => (
                       <option key={p.id} value={p.id}>{p.prenom || p.nom ? `${p.prenom || ''} ${p.nom || ''}` : `Patient #${p.id}`}</option>
                     ))}
@@ -627,7 +627,7 @@ export default function PersonnelDashboard() {
         </div>
       )}
 
-      {/* ═══ FEAT 6 — Mon planning + FEAT 3 — Créneaux bloqués ═══ */}
+      {/* ═══ FEAT 6 — Mon planning + FEAT 3 — Créneaux bloqués ═══ */}
       {tab === 'emploi' && <MonEmploiDuTemps />}
       {tab === 'planning' && isMedecin && (
         <div className="space-y-6">
@@ -636,7 +636,7 @@ export default function PersonnelDashboard() {
             <MonEmploiDuTemps />
           </div>
 
-          {/* FEAT 3 — Créneaux bloqués datés */}
+          {/* FEAT 3 — Créneaux bloqués datés */}
           <div className="card">
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <div>
@@ -687,12 +687,12 @@ export default function PersonnelDashboard() {
         </div>
       )}
 
-      {/* ═══ FEAT 2 — Messages ═══ */}
+      {/* ═══ FEAT 2 — Messages ═══ */}
       {tab === 'dossier' && isMedecin && <DossierMedicalMedecin />}
       {tab === 'messages' && <MessagesPanel />}
       {tab === 'soins' && isMedecin && <AssignerTaches />}
 
-      {/* ═══ FEAT 7 — Tâches (PERSONNEL ou MEDECIN) ═══ */}
+      {/* ═══ FEAT 7 — Tâches (PERSONNEL ou MEDECIN) ═══ */}
       {tab === 'taches' && (
         <div className="space-y-4">
           <div className="card p-6 bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-200">
@@ -767,7 +767,7 @@ export default function PersonnelDashboard() {
             <div className="p-6 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white">
               <div>
                 <h3 className="font-bold text-slate-900 text-lg">{selectedPatient.prenom} {selectedPatient.nom}</h3>
-                <p className="text-sm text-slate-500">CIN: {selectedPatient.cin || '—'} · ID #{selectedPatient.id}</p>
+                <p className="text-sm text-slate-500">CIN: {selectedPatient.cin || '—'} · ID #{selectedPatient.id}</p>
               </div>
               <button onClick={() => { setSelectedPatient(null); setDossier(null) }} className="btn-ghost">
                 <X className="w-5 h-5" />
@@ -777,10 +777,10 @@ export default function PersonnelDashboard() {
               <div>
                 <h4 className="font-semibold text-slate-900 mb-3 text-sm uppercase tracking-wide">Informations</h4>
                 <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div><span className="text-slate-500">Naissance:</span> <span className="font-semibold">{formatDate(selectedPatient.dateNaissance) || '—'}</span></div>
-                  <div><span className="text-slate-500">Sexe:</span> <span className="font-semibold">{libelleSexe(selectedPatient.sexe) || '—'}</span></div>
-                  <div><span className="text-slate-500">Téléphone:</span> <span className="font-semibold">{selectedPatient.telephone || '—'}</span></div>
-                  <div><span className="text-slate-500">Email:</span> <span className="font-semibold">{selectedPatient.email || '—'}</span></div>
+                  <div><span className="text-slate-500">Naissance:</span> <span className="font-semibold">{formatDate(selectedPatient.dateNaissance) || '—'}</span></div>
+                  <div><span className="text-slate-500">Sexe:</span> <span className="font-semibold">{libelleSexe(selectedPatient.sexe) || '—'}</span></div>
+                  <div><span className="text-slate-500">Téléphone:</span> <span className="font-semibold">{selectedPatient.telephone || '—'}</span></div>
+                  <div><span className="text-slate-500">Email:</span> <span className="font-semibold">{selectedPatient.email || '—'}</span></div>
                 </div>
               </div>
               {dossier?.consultations?.length > 0 && (
