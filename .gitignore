@@ -1,0 +1,43 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Build
+*/target/
+*/build/
+node_modules/
+medsys-web/dist/
+
+# Logs
+*.log
+hs_err_pid*
+replay_pid*
+
+# Secrets
+chatbot-service/src/main/resources/application.properties
+
+# OS
+.DS_Store
+Thumbs.db
+ms-personnel/PersonnelMS_FRONTEND_react/PersonnelMSFE/personnelms-app/node_modules/
+
+application-local.properties
+
+# Added by repository cleanup
+.vs/
+*.suo
+*.user
+target/
+bin/Debug/
+bin/Release/
+obj/
+*.class
+.env
+!.env.example
+token.txt
+
+# Fichiers déposés par les utilisateurs, journaux, caches
+uploads/
+logs/
+__pycache__/

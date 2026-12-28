@@ -1,0 +1,23 @@
+# Aucune clé ici : GEMINI_API_KEY se définit en variable d'environnement.
+server:
+  port: 8083
+
+spring:
+  application:
+    name: chatbot-service
+
+gemini:
+  api:
+    # Sans clé, le service démarre et répond que l'assistant n'est pas configuré.
+    key: ${GEMINI_API_KEY:}
+    url: ${GEMINI_API_URL:https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent}
+
+patient:
+  service:
+    url: ${MS_PATIENT_URL:http://localhost:8081}
+appointment:
+  service:
+    url: ${MS_RDV_URL:http://localhost:8085}
+
+jwt:
+  secret: ${JWT_SECRET:DEVONLYCHANGEMEDEVONLYCHANGEMEDEVONLYCHANGEMEDEVONLYCHANGEMEDEVONLYCHANGEMEDEVONLYCHA}
